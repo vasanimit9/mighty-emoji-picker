@@ -1,8 +1,7 @@
-import { CustomEmoji } from 'emoji-picker-react/dist/config/customEmojiConfig';
-import { CategoriesConfig } from 'emoji-picker-react/dist/config/categoryConfig';
-import { CSSProperties } from 'preact/compat';
 import { GetEmojiUrl } from 'emoji-picker-react/dist/components/emoji/BaseEmojiProps';
-
+import { CSSProperties } from 'preact/compat';
+import { CategoriesConfig } from 'emoji-picker-react/dist/config/categoryConfig';
+import { CustomEmoji } from 'emoji-picker-react/dist/config/customEmojiConfig';
 export declare class MightyEmojiPicker extends HTMLElement {
     #private;
     reactAppRoot: import('../node_modules/@types/react-dom/client').Root;

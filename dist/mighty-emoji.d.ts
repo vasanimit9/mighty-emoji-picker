@@ -1,5 +1,4 @@
 import { GetEmojiUrl } from 'emoji-picker-react/dist/components/emoji/BaseEmojiProps';
-
 export declare class MightyEmoji extends HTMLElement {
     #private;
     reactAppRoot: import('../node_modules/@types/react-dom/client').Root;
