@@ -1,7 +1,7 @@
 {
   "name": "mighty-emoji-picker",
   "license": "MIT",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "type": "module",
   "description": "Thin web component wrapper for emoji-picker-react",
   "keywords": [
