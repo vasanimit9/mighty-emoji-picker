@@ -1,99 +1,64 @@
-var j = Object.defineProperty;
-var A = (n, t, e) => t in n ? j(n, t, { enumerable: !0, configurable: !0, writable: !0, value: e }) : n[t] = e;
-var s = (n, t, e) => (A(n, typeof t != "symbol" ? t + "" : t, e), e), p = (n, t, e) => {
-  if (!t.has(n))
-    throw TypeError("Cannot " + e);
+import { a as e, c as t, l as n, n as r, o as i, s as a, t as o } from "./jsxRuntime.module-DgXGWBQV.js";
+//#region src/EmojiWrapper.tsx
+var s = (i) => {
+	let { mightyEmojiElement: a } = i, [s, c] = t({ unified: a.getAttribute("unified") || "1f423" }), [l, u] = t(Date.now());
+	return n(() => {
+		for (let e of a.attributes) c((t) => ({ ...r[e.nodeName](t, "", e.nodeValue || "") }));
+	}, [a]), n(() => {
+		let e = function() {
+			let { detail: e } = arguments[0];
+			c((t) => r[e[0]]?.(t, e[1], e[2]) || t);
+		};
+		return a.addEventListener("attributechange", e), () => {
+			a.removeEventListener("attributechange", e);
+		};
+	}, []), n(() => {
+		let e = () => {
+			c({ getEmojiUrl: a.getEmojiUrl || void 0 }), u(Date.now());
+		};
+		return a.addEventListener("configchange", e), () => {
+			a.removeEventListener("configchange", e);
+		};
+	}, []), /* @__PURE__ */ o(e, {
+		unified: "1f423",
+		...s
+	}, l);
+}, c = class extends HTMLElement {
+	reactAppRoot;
+	#e;
+	constructor() {
+		super(), this.reactAppRoot = i.createRoot(this);
+	}
+	static get observedAttributes() {
+		return Object.keys(r);
+	}
+	attributeChangedCallback() {
+		let e = new CustomEvent("attributechange", { detail: arguments });
+		this.dispatchEvent(e);
+	}
+	dispatchConfigChangeEvent() {
+		let e = new CustomEvent("configchange");
+		this.dispatchEvent(e);
+	}
+	set getEmojiUrl(e) {
+		this.#e = e, this.dispatchConfigChangeEvent();
+	}
+	get getEmojiUrl() {
+		return this.#e || null;
+	}
+	mountReactApp = () => {
+		this.reactAppRoot.render(/* @__PURE__ */ o(a.StrictMode, { children: /* @__PURE__ */ o(s, { mightyEmojiElement: this }) }));
+	};
+	unmountReactApp = () => {
+		this.reactAppRoot.unmount();
+	};
+	connectedCallback() {
+		this.mountReactApp();
+	}
+	disconnectedCallback() {
+		this.unmountReactApp();
+	}
 };
-var E = (n, t, e) => (p(n, t, "read from private field"), e ? e.call(n) : t.get(n)), l = (n, t, e) => {
-  if (t.has(n))
-    throw TypeError("Cannot add the same private member more than once");
-  t instanceof WeakSet ? t.add(n) : t.set(n, e);
-}, f = (n, t, e, o) => (p(n, t, "write to private field"), o ? o.call(n, e) : t.set(n, e), e);
-import { p as b, _ as c, u as g, b as R, c as m, R as y, a as L } from "./jsxRuntime.module-AlbuIslX.js";
-const M = (n) => {
-  const {
-    mightyEmojiElement: t
-  } = n, [e, o] = b({
-    unified: t.getAttribute("unified") || "1f423"
-  }), [C, v] = b(Date.now());
-  return c(() => {
-    for (let i of t.attributes)
-      o((a) => ({
-        ...m[i.nodeName](a, "", i.nodeValue || "")
-      }));
-  }, [t]), c(() => {
-    const i = function() {
-      const {
-        detail: a
-      } = arguments[0];
-      o((u) => {
-        var h, d;
-        return ((d = (h = m)[a[0]]) == null ? void 0 : d.call(h, u, a[1], a[2])) || u;
-      });
-    };
-    return t.addEventListener("attributechange", i), () => {
-      t.removeEventListener("attributechange", i);
-    };
-  }, []), c(() => {
-    const i = () => {
-      o({
-        getEmojiUrl: t.getEmojiUrl || void 0
-      }), v(Date.now());
-    };
-    return t.addEventListener("configchange", i), () => {
-      t.removeEventListener("configchange", i);
-    };
-  }, []), g(R, {
-    unified: "1f423",
-    ...e
-  }, C);
-};
-var r;
-class U extends HTMLElement {
-  constructor() {
-    super();
-    s(this, "reactAppRoot");
-    l(this, r, void 0);
-    s(this, "mountReactApp", () => {
-      this.reactAppRoot.render(g(L.StrictMode, {
-        children: g(M, {
-          mightyEmojiElement: this
-        })
-      }));
-    });
-    s(this, "unmountReactApp", () => {
-      this.reactAppRoot.unmount();
-    });
-    this.reactAppRoot = y.createRoot(this);
-  }
-  static get observedAttributes() {
-    return Object.keys(m);
-  }
-  attributeChangedCallback() {
-    const e = new CustomEvent("attributechange", {
-      detail: arguments
-    });
-    this.dispatchEvent(e);
-  }
-  dispatchConfigChangeEvent() {
-    const e = new CustomEvent("configchange");
-    this.dispatchEvent(e);
-  }
-  set getEmojiUrl(e) {
-    f(this, r, e), this.dispatchConfigChangeEvent();
-  }
-  get getEmojiUrl() {
-    return E(this, r) || null;
-  }
-  connectedCallback() {
-    this.mountReactApp();
-  }
-  disconnectedCallback() {
-    this.unmountReactApp();
-  }
-}
-r = new WeakMap();
-customElements.get("mighty-emoji") || customElements.define("mighty-emoji", U);
-export {
-  U as MightyEmoji
-};
+customElements.get("mighty-emoji") || customElements.define("mighty-emoji", c);
+//#endregion
+export { c as MightyEmoji };

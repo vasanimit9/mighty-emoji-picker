@@ -1,5 +1,4 @@
 import { Emoji, PickerProps } from 'emoji-picker-react';
-
 export declare const emojiPickerAttributePropMap: {
     [key: string]: (currentProps: Partial<PickerProps>, oldValue: string, newValue: string) => Partial<PickerProps>;
 };
